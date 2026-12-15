@@ -1,0 +1,427 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* ===== DESIGN TOKENS — do not change without approval ===== */
+  /* Page behind the iPad */
+  --page-edge: #1a0b2e;
+  --page-center: #07040d;
+
+  /* Device */
+  --bezel: #121212;
+  --bezel-border: rgba(255, 255, 255, 0.08);
+  --bezel-radius: 48px;
+
+  /* Screen + wallpaper */
+  --screen: #000000;
+  --violet: #8a1cff;
+  --violet-cloud: #6a1bcc;
+  --violet-cloud-opacity: 0.4;
+
+  /* Text */
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.55);
+
+  /* Glass */
+  --glass-bg: rgba(38, 38, 40, 0.85);
+  --glass-blur: 24px;
+  --glass-saturate: 1.4;
+  --glass-border: rgba(255, 255, 255, 0.06);
+  --glass-radius: 24px;
+
+  /* Accents */
+  --green: #30d158;
+  --ring-ship: #ff2d55;
+  --ring-code: #c6ff00;
+  --ring-grow: #00e5ff;
+  --notes-yellow: #ffd60a;
+  --screentime-blue: #0a84ff;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+.ipad-frame {
+  width: min(90vw, 1200px, calc((100svh - 64px) * 1.6));
+  margin-inline: auto;
+}
+
+.lock-screen-stage {
+  background-color: #050407;
+  background-image:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.05) 44%, rgba(0, 0, 0, 0.28)),
+    url('/akash-wallpaper.png');
+  background-position: right 45%;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.lock-status {
+  color: rgba(255, 255, 255, 0.92);
+  filter: drop-shadow(0 1px 7px rgba(0, 0, 0, 0.75));
+}
+
+.lock-clock {
+  filter: drop-shadow(0 4px 18px rgba(0, 0, 0, 0.45));
+}
+
+.lock-date {
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8), 0 0 18px rgba(255, 255, 255, 0.2);
+}
+
+.lock-time {
+  color: #fff;
+  text-shadow: 0 0 26px rgba(255, 255, 255, 0.24), 0 3px 16px rgba(0, 0, 0, 0.85);
+  -webkit-text-stroke: 0.35px rgba(255, 255, 255, 0.28);
+}
+
+.lock-hint {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 0.4rem 0.95rem;
+  color: rgba(255, 255, 255, 0.92);
+  font-weight: 500;
+  letter-spacing: 0.035em;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9), 0 0 12px rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 0 18px rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  animation: lock-hint-glow 3s ease-in-out infinite;
+}
+
+.lock-swipe-indicator {
+  display: flex;
+  height: 18px;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.45));
+}
+
+.lock-home-indicator {
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.28);
+}
+
+@keyframes lock-hint-glow {
+  0%,
+  100% { opacity: 0.76; }
+  50% { opacity: 1; }
+}
+
+@media (max-width: 640px) {
+  body {
+    background: #050407;
+  }
+
+  .ipad-frame {
+    width: 100vw;
+    max-width: none;
+    min-height: 100svh;
+    padding: 0;
+    border: 0 !important;
+    border-radius: 0;
+    box-shadow: none !important;
+  }
+
+  .ipad-frame > div:last-child {
+    min-height: 100svh;
+    border-radius: 0 !important;
+  }
+
+  .lock-screen-stage,
+  .home-screen-stage {
+    min-height: 100svh;
+    aspect-ratio: auto;
+  }
+
+  .lock-screen-stage {
+    background-position: 56% center;
+  }
+
+  .lock-clock {
+    top: 13%;
+    right: 6%;
+  }
+
+  .home-screen-layout {
+    top: 58px;
+    bottom: 104px;
+    left: 5%;
+    right: 5%;
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: max-content;
+    gap: 12px;
+    overflow-y: auto;
+    padding-bottom: 8px;
+    scrollbar-width: none;
+  }
+
+  .home-screen-layout::-webkit-scrollbar {
+    display: none;
+  }
+
+  .home-screen-layout > section[aria-label="Portfolio apps"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px 8px;
+    padding-top: 2px;
+  }
+
+  .home-screen-layout .app-icon-mask.h-\[68px\] {
+    width: 52px;
+    height: 52px;
+  }
+
+  .home-screen-layout > section[aria-label="About widgets"] > a:nth-child(2) {
+    min-height: 132px;
+  }
+
+  .home-screen-stage > div.absolute.bottom-\[3\.5\%\] {
+    bottom: max(14px, env(safe-area-inset-bottom));
+  }
+
+  .home-screen-stage nav.glass {
+    gap: 8px;
+    padding: 8px 10px;
+  }
+
+  .home-screen-stage nav.glass .app-icon-mask.h-\[68px\] {
+    width: 48px;
+    height: 48px;
+  }
+
+  .home-screen-stage nav.glass a {
+    padding: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  body {
+    background: #050407;
+  }
+
+  .page-shell {
+    min-height: 100svh;
+    padding: 0;
+  }
+}
+
+body {
+  margin: 0;
+  font-family:
+    -apple-system, 'SF Pro Display', 'Inter', system-ui, -apple-system-body, sans-serif;
+  background:
+    radial-gradient(ellipse at center, var(--page-center) 0%, var(--page-edge) 100%);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  color-scheme: dark;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* iOS-style glass widget surface */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--glass-radius);
+}
+
+/* App icon rounded square (iOS 22.37% radius) */
+.app-icon-mask {
+  position: relative;
+  border-radius: 22.37%;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -8px 18px rgba(0, 0, 0, 0.2),
+    0 8px 24px rgba(0, 0, 0, 0.45),
+    0 0 17px var(--icon-glow, rgba(151, 58, 255, 0.4));
+}
+
+.app-icon-mask::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.05) 28%, transparent 43%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.08), transparent 34%, rgba(0, 0, 0, 0.05));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.15);
+  content: '';
+  pointer-events: none;
+}
+
+.app-icon-mask svg {
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.16));
+}
+
+.app-icon-question { --icon-glow: rgba(255, 52, 82, 0.58); }
+.app-icon-grad { --icon-glow: rgba(126, 48, 255, 0.48); }
+.app-icon-kaeyaskee { --icon-glow: rgba(255, 45, 120, 0.48); }
+.app-icon-skills { --icon-glow: rgba(20, 159, 255, 0.5); }
+.app-icon-education { --icon-glow: rgba(255, 185, 24, 0.48); }
+.app-icon-resume { --icon-glow: rgba(224, 212, 255, 0.38); }
+.app-icon-github { --icon-glow: rgba(150, 140, 255, 0.28); }
+.app-icon-mail { --icon-glow: rgba(28, 147, 255, 0.52); }
+.app-icon-linkedin { --icon-glow: rgba(31, 137, 255, 0.48); }
+.app-icon-instagram { --icon-glow: rgba(255, 51, 184, 0.48); }
+.app-icon-whatsapp { --icon-glow: rgba(31, 220, 94, 0.42); }
+.app-icon-notes { --icon-glow: rgba(255, 214, 10, 0.34); }
+.app-icon-luffy { --icon-glow: rgba(178, 44, 255, 0.58); }
+
+.kaeyaskee-reference-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: #20051d;
+  background-image: url('/glossy-neon-icons.png');
+  background-position: 92% 12.4%;
+  background-repeat: no-repeat;
+  background-size: 517% auto;
+}
+
+.resume-reference-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: #8e87ad;
+  background-image: url('/glossy-neon-icons.png');
+  background-position: 64.1% 52.2%;
+  background-repeat: no-repeat;
+  background-size: 517% auto;
+}
+
+.about-sheet {
+  padding-top: 2.6rem;
+}
+
+.about-section {
+  margin-top: 1.55rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.about-section h2 {
+  margin-bottom: 0.45rem;
+  color: #fff;
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.about-bullets {
+  margin-top: 0.55rem;
+  padding-left: 1.2rem;
+  list-style: disc;
+}
+
+.about-bullets li {
+  padding-left: 0.12rem;
+  margin-top: 0.25rem;
+}
+
+.about-projects li + li {
+  margin-top: 0.6rem;
+}
+
+.about-link {
+  color: var(--notes-yellow);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+}
+
+.about-social {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  gap: 0.45rem;
+  border: 1px solid rgba(255, 214, 10, 0.12);
+  border-radius: 9999px;
+  background: rgba(255, 214, 10, 0.1);
+  padding: 0.4rem 0.85rem;
+  color: var(--notes-yellow);
+  font-size: 0.78rem;
+  font-weight: 600;
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+.about-social:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 214, 10, 0.17);
+}
+
+.about-detail-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.045);
+  padding: 0.9rem;
+}
+
+.about-detail-icon {
+  display: grid;
+  width: 2.2rem;
+  height: 2.2rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 0.7rem;
+  background: rgba(255, 214, 10, 0.13);
+  color: var(--notes-yellow);
+}
+
+/* Focus rings for keyboard navigation */
+:focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+::selection {
+  background: rgba(138, 28, 255, 0.4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 640px) {
+  body {
+    background: #050407;
+  }
+
+  .page-shell {
+    min-height: 100svh;
+    padding: 0;
+  }
+
+  .app-page-stage {
+    height: 100svh;
+    min-height: 100svh;
+    aspect-ratio: auto;
+  }
+
+  .app-page-content {
+    height: 100%;
+    padding: 68px 6% max(76px, env(safe-area-inset-bottom));
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .app-page-back {
+    top: max(16px, env(safe-area-inset-top));
+    left: 6%;
+  }
+}
