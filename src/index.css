@@ -32,11 +32,7 @@
 
   /* Accents */
   --green: #30d158;
-  --ring-ship: #ff2d55;
-  --ring-code: #c6ff00;
-  --ring-grow: #00e5ff;
   --notes-yellow: #ffd60a;
-  --screentime-blue: #0a84ff;
 }
 
 html,
@@ -198,6 +194,18 @@ body {
 
   .home-screen-stage nav.glass a {
     padding: 0;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 900px) {
+  .home-screen-layout {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) minmax(0, 1.05fr);
+  }
+}
+
+@media (min-width: 641px) and (max-width: 900px) and (max-height: 500px) and (orientation: landscape) {
+  .home-activity-column {
+    grid-template-rows: minmax(0, 1fr);
   }
 }
 

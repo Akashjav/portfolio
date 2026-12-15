@@ -96,36 +96,6 @@ export const projects = {
 // TODO: Placeholder stats copied from the reference — UPDATE THESE
 // with your real numbers before going live.
 // ============================================================
-export const activityStats = {
-  title: 'THIS WEEK',
-  // TODO: replace with real release counts
-  ship: { value: 4, goal: 4, label: 'releases' },
-  // TODO: replace with real contribution counts
-  code: { value: 168, goal: 600, label: 'contribs' },
-  // TODO: replace with real install counts
-  grow: { value: 194, goal: 100, label: 'installs' },
-};
-
-// TODO: replace with your real screen-time numbers
-export const screenTime = {
-  dailyAverage: '8h 58m',
-  days: [
-    // reference bar heights (0–1) — replace with real data
-    { day: 'W', height: 0.72 },
-    { day: 'T', height: 0.95 },
-    { day: 'F', height: 0.55 },
-    { day: 'S', height: 0.4 },
-    { day: 'S', height: 0.62 },
-    { day: 'M', height: 0.85 },
-    { day: 'T', height: 0.78 },
-  ],
-  breakdown: [
-    { app: 'VS Code', time: '3h 34m' },
-    { app: 'Claude Code', time: '3h 7m' },
-    { app: 'Figma', time: '46m' },
-  ],
-};
-
 export const statusLine = {
   appTitle: 'Akash M. — Beyond the Code',
   status: 'Open to work',

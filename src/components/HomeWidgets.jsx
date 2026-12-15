@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
-import { activityStats, about, profile, screenTime, statusLine } from '@/data.js';
+import { about, profile, statusLine } from '@/data.js';
 import { useNow, formatTime, formatDateLong } from '@/lib/time';
 
 function WifiBattery() {
@@ -104,7 +104,7 @@ export function StatusWidget({ compact = false }) {
       aria-label="Akash M. — Beyond the Code, open work status"
     >
       <span className="app-icon-mask app-icon-luffy flex h-12 w-12 shrink-0">
-        <img src="/luffy-sunset-icon.png" alt="" className="h-full w-full object-cover" />
+        <img src={`${import.meta.env.BASE_URL}story/avatar.png`} alt="" className="h-full w-full object-cover" />
       </span>
       <span className="min-w-0 flex-1">
         <span className="flex items-center justify-between gap-2">
@@ -144,54 +144,6 @@ export function NotesWidget() {
       <span className="mt-2 line-clamp-3 text-[10px] leading-[1.45] text-white/60">{about.bio} Based in {profile.location}.</span>
       <span className="mt-auto pt-2 text-[9px] text-white/35">Today</span>
     </motion.a>
-  );
-}
-
-function Ring({ color, progress, radius, stroke }) {
-  const circumference = 2 * Math.PI * radius;
-  return <circle cx="90" cy="90" r={radius} fill="none" stroke={color} strokeWidth={stroke} strokeLinecap="round" strokeDasharray={circumference} strokeDashoffset={circumference * (1 - progress)} transform="rotate(-90 90 90)" />;
-}
-
-export function ActivityWidget() {
-  const ringData = [
-    { key: 'ship', data: activityStats.ship, color: 'var(--ring-ship)', radius: 70 },
-    { key: 'code', data: activityStats.code, color: 'var(--ring-code)', radius: 53 },
-    { key: 'grow', data: activityStats.grow, color: 'var(--ring-grow)', radius: 36 },
-  ];
-  return (
-    <motion.div className="glass flex min-h-[156px] flex-col p-3" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.18 }}>
-      <span className="text-[10px] font-semibold tracking-[0.16em] text-white/55">{activityStats.title}</span>
-      <div className="mt-1 flex items-center gap-2.5">
-        <svg className="h-[88px] w-[88px] shrink-0" viewBox="0 0 180 180" aria-label="Weekly activity rings">
-          {ringData.map(({ key, color, radius }) => <circle key={`${key}-bg`} cx="90" cy="90" r={radius} fill="none" stroke="white" strokeOpacity=".08" strokeWidth="11" />)}
-          {ringData.map(({ key, data, color, radius }) => <Ring key={key} color={color} progress={Math.min(data.value / data.goal, 1)} radius={radius} stroke={11} />)}
-        </svg>
-        <div className="min-w-0 flex-1 space-y-1.5">
-          {ringData.map(({ key, data, color }) => (
-            <div key={key} className="flex items-center justify-between gap-2 text-[9px]">
-              <span className="flex items-center gap-1.5 text-white/65"><span className="h-1.5 w-1.5 rounded-full" style={{ background: color }} />{key.toUpperCase()}</span>
-              <span className="font-medium text-white/90">{data.value}/{data.goal} <span className="text-white/40">{data.label}</span></span>
-            </div>
-          ))}
-        </div>
-      </div>
-    </motion.div>
-  );
-}
-
-export function ScreenTimeWidget() {
-  return (
-    <motion.div className="glass flex min-h-[174px] flex-col p-3" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.28 }}>
-      <span className="flex items-center gap-2 text-[10px] font-semibold tracking-wide text-white/80"><span className="flex h-4 w-4 items-center justify-center text-white/65" aria-hidden><svg width="13" height="15" viewBox="0 0 24 24" fill="none"><path d="M7 3h10M7 21h10M8 3c0 4 2 5 4 6-2 1-4 2-4 6m8-12c0 4-2 5-4 6 2 1 4 2 4 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/><path d="M7 3h10M7 21h10" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg></span> Screen Time</span>
-      <span className="mt-0.5 text-[20px] font-semibold tracking-tight text-white">{screenTime.dailyAverage}</span>
-      <span className="text-[9px] text-white/45">Daily Average</span>
-      <div className="mt-2 flex h-[36px] items-end justify-between gap-1 border-b border-white/10 px-1">
-        {screenTime.days.map(({ day, height }, index) => <span key={`${day}-${index}`} className="flex h-full flex-1 flex-col justify-end gap-1"><span className="w-full rounded-t-sm" style={{ height: `${height * 100}%`, background: 'var(--screentime-blue)' }} /><span className="text-center text-[8px] text-white/40">{day}</span></span>)}
-      </div>
-      <div className="mt-2 space-y-1">
-        {screenTime.breakdown.map(({ app, time }) => <div className="flex items-center justify-between text-[8px]" key={app}><span className="text-white/60">{app}</span><span className="text-white/85">{time}</span></div>)}
-      </div>
-    </motion.div>
   );
 }
 

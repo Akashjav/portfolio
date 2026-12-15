@@ -1,0 +1,58 @@
+const storyAsset = (file) => `${import.meta.env.BASE_URL}story/${file}`;
+
+export const storyScenes = [
+  {
+    id: '01-intro',
+    type: 'image',
+    tall: storyAsset('01-intro-akash-bike.png'),
+    wide: storyAsset('01-intro-akash-bike.png'),
+    alt: 'Akash standing beside his motorcycle on a green hillside.',
+    title: "Hi, I'm Akash",
+    caption: 'The person behind the code.',
+  },
+  {
+    id: '02-anime',
+    type: 'image',
+    tall: storyAsset('02-anime-tall.png'),
+    wide: storyAsset('02-anime-wide.png'),
+    alt: 'A smiling Luffy relaxes in front of a sunset with a pirate ship in the distance.',
+    title: 'Anime fan',
+    caption: 'One Piece is my favourite.',
+  },
+  {
+    id: '03-travel',
+    type: 'image',
+    tall: storyAsset('03-travel-tall.png'),
+    wide: storyAsset('03-travel-wide.png'),
+    alt: 'A curly-haired silhouette of Akash looking toward mountains at sunset.',
+    title: 'Love to travel',
+    caption: 'Hills, mist and two wheels.',
+  },
+  {
+    id: '04-music',
+    type: 'image',
+    tall: storyAsset('04-music-tall.png'),
+    wide: storyAsset('04-music-wide.png'),
+    alt: 'Akash seen from behind, wearing headphones while coding at two monitors.',
+    title: 'Music on',
+    caption: "There's always something playing.",
+  },
+  {
+    id: '05-bike',
+    type: 'video',
+    tall: storyAsset('05-bike.MOV'),
+    wide: storyAsset('05-bike.MOV'),
+    alt: 'Akash riding his motorcycle on a road.',
+    title: 'Bike rider',
+    caption: 'Happiest on an open road.',
+  },
+  {
+    id: '06-build',
+    type: 'image',
+    tall: storyAsset('06-build-tall.png'),
+    wide: storyAsset('06-build-wide.png'),
+    alt: 'A laptop and phone showing a web app beside sketches of its structure.',
+    title: 'And I build',
+    caption: 'Full-stack web apps with React, FastAPI and Supabase.',
+  },
+];

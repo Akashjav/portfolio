@@ -3,7 +3,8 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Check, Copy, ExternalLink, Mail, Monitor } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import IpadFrame from '@/components/IpadFrame';
-import { ActivityWidget, AppIcon, Dock, HomeStatusBar, IconArtwork, NotesWidget, ScreenTimeWidget, StatusWidget } from '@/components/HomeWidgets';
+import { AppIcon, Dock, HomeStatusBar, IconArtwork, NotesWidget, StatusWidget } from '@/components/HomeWidgets';
+import StoryWidget from '@/components/StoryWidget';
 import { profile } from '@/data.js';
 import '@/components/HomeMailMenu.css';
 
@@ -44,9 +45,8 @@ export default function HomeScreen({ onLock }) {
             <NotesWidget />
           </motion.section>
 
-          <motion.section className="flex min-h-0 flex-col gap-3 sm:gap-4" initial="hidden" animate="show" variants={columnVariants} transition={{ delay: 0.08 }} aria-label="Activity widgets">
-            <ActivityWidget />
-            <ScreenTimeWidget />
+          <motion.section className="home-activity-column grid min-h-0 grid-rows-2 gap-3 sm:gap-4" initial="hidden" animate="show" variants={columnVariants} transition={{ delay: 0.08 }} aria-label="About Akash">
+            <StoryWidget stageRef={stageRef} />
           </motion.section>
 
           <motion.section className="grid min-h-0 grid-cols-3 content-start gap-x-2 gap-y-4 pt-1 sm:gap-x-3 sm:gap-y-5" initial="hidden" animate="show" variants={iconGridVariants} aria-label="Portfolio apps">
