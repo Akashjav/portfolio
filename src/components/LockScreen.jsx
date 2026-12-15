@@ -75,7 +75,7 @@ export default function LockScreen({ unlocked, onUnlock }) {
 
         {/* Clock floats above the wallpaper with subtle pointer parallax. */}
         <motion.div
-          className="lock-clock absolute right-[7%] top-[13%] z-10 flex flex-col items-end text-right"
+          className="lock-clock absolute left-[6%] top-[24%] z-10 flex flex-col items-start text-left"
           animate={
             unlocked
               ? { y: -60, opacity: 0 }
@@ -84,7 +84,7 @@ export default function LockScreen({ unlocked, onUnlock }) {
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         >
           <motion.div
-            className="relative flex flex-col items-end text-right"
+            className="relative flex flex-col items-start text-left"
             animate={{ x: pointer.x, y: pointer.y }}
             transition={{ type: 'spring', stiffness: 120, damping: 20, mass: 0.6 }}
           >
