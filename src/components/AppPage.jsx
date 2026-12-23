@@ -8,10 +8,12 @@ import { formatTime, useNow } from '@/lib/time';
 import '@/components/SkillsPasses.css';
 import '@/components/EducationJourney.css';
 import '@/components/ResumeChat.css';
+import LuffyPage from '@/components/LuffyPage';
 
 const pageMeta = {
   'grad-alumni-chat': { icon: 'grad', eyebrow: 'Project app', label: 'Grad Alumni Chat' },
   kaeyaskee: { icon: 'kaeyaskee', eyebrow: 'Project app', label: 'KAEYASKEE' },
+  luffy: { icon: 'luffy', eyebrow: 'Project app', label: 'LUFFY' },
   skills: { icon: 'skills', eyebrow: 'Portfolio app', label: 'Skills' },
   education: { icon: 'education', eyebrow: 'Portfolio app', label: 'Education' },
   resume: { icon: 'resume', eyebrow: 'Portfolio app', label: 'Resume' },
@@ -52,6 +54,7 @@ export default function AppPage({ slug, onClose }) {
 }
 
 function renderPage(slug) {
+  if (slug === 'luffy') return <LuffyPage />;
   if (slug === 'grad-alumni-chat' || slug === 'kaeyaskee') return <ProjectPage slug={slug} />;
   if (slug === 'skills') return <SkillsPage />;
   if (slug === 'education') return <EducationPage />;

@@ -5,7 +5,7 @@ import AppPage from '@/components/AppPage';
 import HomeScreen from '@/components/HomeScreen';
 import LockScreen from '@/components/LockScreen';
 
-const appSlugs = new Set(['grad-alumni-chat', 'kaeyaskee', 'skills', 'education', 'resume', 'about', 'hire-me']);
+const appSlugs = new Set(['grad-alumni-chat', 'kaeyaskee', 'luffy', 'skills', 'education', 'resume', 'about', 'hire-me']);
 
 export default function App() {
   return <BrowserRouter><PortfolioExperience /></BrowserRouter>;

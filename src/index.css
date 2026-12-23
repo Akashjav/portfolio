@@ -284,6 +284,9 @@ body {
 .app-icon-whatsapp { --icon-glow: rgba(31, 220, 94, 0.42); }
 .app-icon-notes { --icon-glow: rgba(255, 214, 10, 0.34); }
 .app-icon-luffy { --icon-glow: rgba(178, 44, 255, 0.58); }
+.group:hover .app-icon-luffy,
+.group:focus-visible .app-icon-luffy { --icon-glow: rgba(255, 107, 91, 0.42); }
+.group .app-icon-luffy { background-color: #0e1424; }
 
 .kaeyaskee-reference-art {
   display: block;

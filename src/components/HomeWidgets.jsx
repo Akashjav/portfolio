@@ -43,7 +43,7 @@ export function AppIcon({ kind, label, href, onClick, size = 'normal', hideLabel
       whileHover={{ y: -4, scale: 1.04 }}
       whileTap={{ scale: 0.94 }}
       transition={{ type: 'spring', stiffness: 420, damping: 22 }}
-      aria-label={label}
+      aria-label={kind === 'luffy' ? 'LUFFY voice assistant app icon' : label}
     >
       <span className={`app-icon-mask app-icon-${kind} relative block shrink-0 ${iconSize}`}>
         <IconArtwork kind={kind} />
@@ -57,6 +57,7 @@ export function IconArtwork({ kind }) {
   const common = { width: '100%', height: '100%', viewBox: '0 0 1024 1024', fill: 'none', xmlns: 'http://www.w3.org/2000/svg' };
   const shine = <path d="M0 0h1024v220C756 300 304 286 0 220V0Z" fill="white" opacity=".15" />;
 
+  if (kind === 'luffy') return <img src="/luffy-icon.png" alt="LUFFY voice assistant app icon" className="h-full w-full object-cover" />;
   if (kind === 'kaeyaskee') return <span className="kaeyaskee-reference-art" role="img" aria-label="Neon sports car app icon" />;
   if (kind === 'resume') return <span className="resume-reference-art" role="img" aria-label="Resume document download app icon" />;
 
@@ -141,7 +142,7 @@ export function NotesWidget() {
         Notes
       </span>
       <span className="mt-3 text-[15px] font-semibold leading-tight text-white">Hi, I&apos;m Akash</span>
-      <span className="mt-2 line-clamp-3 text-[10px] leading-[1.45] text-white/60">{about.bio} Based in {profile.location}.</span>
+      <span className="mt-2 line-clamp-3 text-[10px] leading-[1.45] text-white/60">{about.bio} Based in {profile.location}. Now also building offline Gen AI apps with local LLMs, RAG and voice.</span>
       <span className="mt-auto pt-2 text-[9px] text-white/35">Today</span>
     </motion.a>
   );

@@ -12,6 +12,7 @@ const MAIL_ADDRESS = profile.email;
 
 const appLinks = [
   { kind: 'question', label: 'Your Project', href: '/hire-me' },
+  { kind: 'luffy', label: 'LUFFY', href: '/luffy' },
   { kind: 'grad', label: 'Grad Alumni Chat', href: '/grad-alumni-chat' },
   { kind: 'kaeyaskee', label: 'KAEYASKEE', href: '/kaeyaskee' },
   { kind: 'skills', label: 'Skills', href: '/skills' },
